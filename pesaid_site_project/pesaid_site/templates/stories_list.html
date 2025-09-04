@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}News & Stories - PESAID{% endblock %}
+
+{% block content %}
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-12">News & Stories</h1>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for story in stories %}
+            <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-2xl transition">
+                <!-- Image -->
+                {% if story.image1 %}
+                    <img src="{{ story.image1.url }}" alt="{{ story.title }}" class="w-full h-56 object-cover">
+                {% else %}
+                    <img src="{% static 'images/placeholder.jpg' %}" alt="Placeholder" class="w-full h-56 object-cover">
+                {% endif %}
+
+                <!-- Content -->
+                <div class="p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">{{ story.title }}</h2>
+                    <p class="text-sm text-gray-500 mb-4">{{ story.date|date:"F d, Y" }}</p>
+                    <p class="text-gray-700 mb-4">
+                        {{ story.content|truncatewords:30 }}
+                    </p>
+                    <a href="{% url 'story_detail' story.id %}" class="text-red-600 font-semibold hover:underline">
+                        Read More →
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

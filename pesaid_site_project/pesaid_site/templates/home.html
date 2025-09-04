@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - PESAID{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-red-600 text-white pt-4 pb-10 md:pt-6 md:pb-14">
+    <div class="container mx-auto text-center px-4">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">
+            Empowering Communities. Transforming Livelihoods.
+        </h1>
+        <p class="text-lg max-w-2xl mx-auto mb-6">
+            Championing disability inclusion, elderly care, gender equality, and climate justice.
+        </p>
+        <div class="space-x-4 mb-8">
+            <a href="#programs" class="bg-white text-red-600 px-6 py-3 rounded shadow hover:bg-gray-100">Explore Programs</a>
+            <a href="#who-we-are" class="bg-transparent border border-white px-6 py-3 rounded hover:bg-white hover:text-red-600">Learn More</a>
+        </div>
+        <div class="w-full mt-8 relative overflow-hidden rounded-lg shadow-lg h-64 md:h-96">
+            <div id="hero-slider" class="w-full h-full">
+                <img src="{% static 'images/ct.jpg' %}" alt="PESAID Hero 1" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-100" style="z-index:2;">
+                <img src="{% static 'images/bg1.jpg' %}" alt="PESAID Hero 2" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg2.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg4.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg3.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('#hero-slider img');
+            let current = 0;
+            setInterval(() => {
+                images[current].style.opacity = 0;
+                current = (current + 1) % images.length;
+                images[current].style.opacity = 1;
+            }, 5000);
+        });
+        </script>
+    </div>
+</section>
+
+<!-- Who We Are Section -->
+<section id="who-we-are" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+        
+        <!-- Image -->
+        <div class="md:w-1/2">
+            <img src="{% static 'images/image 1.jpg' %}" alt="PESAID team and community" class="rounded-lg shadow-lg">
+        </div>
+        
+        <!-- Text Content -->
+        <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-red-600 mb-4">Who We Are</h2>
+            <p class="text-gray-700 mb-6">
+                PESAID is a registered NGO committed to empowering individuals living in extreme poverty through
+                sustainable, community-driven programs. Founded in 2023 and officially registered in April 2024, 
+                we focus on disability inclusion, elderly rights & care, gender equality, and climate justice.
+            </p>
+
+            <!-- Subsection Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Vision & Mission</h3>
+                    <p class="text-sm">To improve livelihoods for communities through grassroots economic empowerment.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Our History</h3>
+                    <p class="text-sm">From humble charity outreaches in 2023 to a structured NGO impacting thousands.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Our Partners</h3>
+                    <p class="text-sm">Working with ACEF, YWCA, ACOPPHE, Kilifi County Government, UN agencies, and more.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Accountability</h3>
+                    <p class="text-sm">Committed to transparency, trust, and results-driven development.</p>
+                </div>
+            </div>
+
+            <!-- Read More Button -->
+           <a href="/who-we-are/" class="inline-block bg-red-600 text-white px-6 py-3 rounded shadow hover:bg-red-500 transition">
+    Read More
+</a>
+        </div>
+    </div>
+</section>
+<!-- Climate Change Video Section -->
+<section class="py-12 bg-white">
+    <div class="container mx-auto px-0 flex flex-col items-center">
+        <h2 class="text-2xl font-bold text-red-600 mb-6 text-center">Climate Action in Motion</h2>
+        <video class="w-full rounded-lg shadow-lg mb-4" style="aspect-ratio: 16/9; min-height: 220px; max-height: 80vh; object-fit: contain; background: #fff;" controls poster="{% static 'images/cl.jpg' %}" preload="metadata">
+            <source src="{% static 'videos/v3.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <p class="text-gray-700 text-center max-w-3xl">See how PESAID is driving climate action and environmental justice in our communities. Watch our latest highlights and on-the-ground impact.</p>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<section class="programs-section" id="programs">
+    <style>
+        .programs-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .programs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #000000;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #374151;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.9), rgba(239, 68, 68, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .program-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #000000;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .card-features li {
+            padding: 5px 0;
+            color: #dc2626;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .learn-more-btn {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .learn-more-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+            background: linear-gradient(90deg, #000000, #374151);
+        }
+
+        .featured-program {
+            background: linear-gradient(135deg, #000000, #374151);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border: 3px solid #dc2626;
+        }
+
+        .featured-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e5e7eb;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #dc2626;
+            display: block;
+        }
+
+        .stat-label {
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-program {
+                padding: 30px 20px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* Background patterns for cards */
+        .pwd-bg { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="pwd" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="5" cy="5" r="2" fill="%23ffffff" opacity="0.4"/></pattern></defs><rect width="100" height="100" fill="%23000000"/><rect width="100" height="100" fill="url(%23pwd)"/></svg>'); }
+        .elderly-bg { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="elderly" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="4" height="4" fill="%23ffffff" opacity="0.4"/></pattern></defs><rect width="100" height="100" fill="%23dc2626"/><rect width="100" height="100" fill="url(%23elderly)"/></svg>'); }
+        .climate-bg { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="climate" patternUnits="userSpaceOnUse" width="12" height="12"><polygon points="6,2 8,6 12,6 9,9 10,12 6,10 2,12 3,9 0,6 4,6" fill="%23ffffff" opacity="0.4"/></pattern></defs><rect width="100" height="100" fill="%23000000"/><rect width="100" height="100" fill="url(%23climate)"/></svg>'); }
+        .srhr-bg { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="srhr" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="3" fill="none" stroke="%23ffffff" stroke-width="1" opacity="0.4"/></pattern></defs><rect width="100" height="100" fill="%23dc2626"/><rect width="100" height="100" fill="url(%23srhr)"/></svg>'); }
+    </style>
+
+    <div class="programs-container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">Our Programs</h2>
+            <p class="section-subtitle">
+                Empowering vulnerable communities through comprehensive, sustainable development programs that address poverty, promote inclusion, and build resilience across Kenya.
+            </p>
+        </div>
+
+        <!-- Programs Grid -->
+        <div class="programs-grid grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <!-- PWD Empowerment Program -->
+            <div class="program-card">
+                <div class="card-image" style="background: #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                    <img src="{% static 'images/disa.jpg' %}" alt="PWD Empowerment" style="max-width: 98%; max-height: 98%; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); background: transparent;" />
+                    <div class="card-overlay">
+                        <div class="card-icon">♿</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Persons with Disabilities (PWD) Empowerment</h3>
+                    <p class="card-description">
+                        Comprehensive support programs designed to enhance the quality of life for persons with disabilities through skills development, advocacy, and inclusive community integration.
+                    </p>
+                    <ul class="card-features">
+                        <li>Vocational skills training and capacity building</li>
+                        <li>Assistive technology and mobility support</li>
+                        <li>Rights advocacy and legal support</li>
+                        <li>Community awareness and sensitization</li>
+                        <li>Economic empowerment through micro-finance</li>
+                    </ul>
+                    <a href="/programs/" class="learn-more-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Global Disability Inclusion & Arts Collaboration Program -->
+            <div class="program-card">
+                <div class="card-image" style="background: #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                    <img src="{% static 'images/op.jpg' %}" alt="Global Disability Inclusion & Arts Collaboration" style="max-width: 98%; max-height: 98%; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); background: transparent;" />
+                    <div class="card-overlay">
+                        <div class="card-icon">🌍</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Global Disability Inclusion & Arts Collaboration</h3>
+                    <p class="card-description">
+                        PESAID had the privilege of meeting DanceAbility Azerbaijan, where we shared insights on the challenges persons with disabilities (PWDs) in Kenya face in addressing climate action and accessing inclusive spaces. This meaningful dialogue allowed us to identify key areas for collaboration to drive more inclusive and impactful change.<br><br>
+                        As the UN International Day for Persons with Disabilities (December 3rd) approaches, PESAID also shared our plans to commemorate this important day in Kilifi County at Kwa Dadu Kijengo—a place with a history of stigma against PWDs. Together, we aim to turn this site into a symbol of empowerment, inclusion, and resilience.<br><br>
+                        This partnership marks a significant step toward creating a more equitable world where every voice matters in the fight against climate change and social exclusion.<br><br>
+                        <span class="font-semibold text-red-600">Stay tuned as we continue to work toward making meaningful strides for PWDs in Kenya and beyond.</span>
+                    </p>
+                    <ul class="card-features">
+                        <li>International disability arts exchange</li>
+                        <li>Inclusive climate action advocacy</li>
+                        <li>Empowerment through creative expression</li>
+                        <li>Commemoration of UN International Day for PWDs</li>
+                        <li>Building global partnerships for inclusion</li>
+                    </ul>
+                    <a href="/programs/" class="learn-more-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Elderly Care Program -->
+            <div class="program-card">
+                <div class="card-image" style="background-image: url('{% static 'images/eldd.jpg' %}');">
+                    <div class="card-overlay">
+                        <div class="card-icon">👴</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Elderly Persons Care & Support</h3>
+                    <p class="card-description">
+                        Dedicated programs ensuring dignity, care, and active participation of elderly persons in community development while addressing their unique health and social needs.
+                    </p>
+                    <ul class="card-features">
+                        <li>Healthcare access and medical support</li>
+                        <li>Nutritional assistance programs</li>
+                        <li>Social integration and mental health support</li>
+                        <li>Income-generating activities</li>
+                        <li>Intergenerational dialogue programs</li>
+                    </ul>
+                    <a href="/programs/" class="learn-more-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Climate Action Program -->
+            <div class="program-card">
+                <div class="card-image" style="background: #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                    <img src="{% static 'images/cll.jpg' %}" alt="Climate Action" style="max-width: 98%; max-height: 98%; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); background: transparent;" />
+                    <div class="card-overlay">
+                        <div class="card-icon">🌱</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Climate Action & Environmental Conservation</h3>
+                    <p class="card-description">
+                        Community-driven environmental initiatives promoting climate resilience, sustainable practices, and environmental conservation across vulnerable communities.
+                    </p>
+                    <ul class="card-features">
+                        <li>Tree planting and reforestation projects</li>
+                        <li>Climate resilience training programs</li>
+                        <li>Sustainable agriculture practices</li>
+                        <li>Water conservation initiatives</li>
+                        <li>Renewable energy promotion</li>
+                    </ul>
+                    <a href="/programs/" class="learn-more-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- SRHR Education Program -->
+            <div class="program-card">
+                <div class="card-image" style="background-image: url('{% static 'images/gbv.jpg' %}');">
+                    <div class="card-overlay">
+                        <div class="card-icon">❤️</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Sexual & Reproductive Health Rights (SRHR)</h3>
+                    <p class="card-description">
+                        Comprehensive education and support programs promoting sexual and reproductive health awareness, particularly targeting adolescent girls and marginalized communities.
+                    </p>
+                    <ul class="card-features">
+                        <li>Adolescent health education workshops</li>
+                        <li>Access to reproductive health services</li>
+                        <li>Gender equality and rights advocacy</li>
+                        <li>Community health volunteer training</li>
+                        <li>Maternal and child health support</li>
+                    </ul>
+                    <a href="/programs/" class="learn-more-btn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- PBT Program Card -->
+            <div class="program-card">
+                <div class="card-image" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); display: flex; align-items: center; justify-content: center;">
+                    <img src="{% static 'images/pth.jpg' %}" alt="Plant Based Treaty Partner" style="max-width: 98%; max-height: 98%; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); background: transparent;" />
+                    <div class="card-overlay">
+                        <div class="card-icon">🥦</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Plant Based Treaty Partner</h3>
+                    <p class="card-description">
+                        As a proud Plant Based Treaty Partner, PESAID is committed to promoting a shift to healthy, sustainable plant-based diets and supporting global efforts to combat the climate crisis. We advocate for food systems that protect ecosystems, restore biodiversity, and empower communities through plant-based solutions.
+                    </p>
+                    <ul class="card-features">
+                        <li>Promoting plant-based diets for health and sustainability</li>
+                        <li>Supporting climate action through food system change</li>
+                        <li>Restoring ecosystems and biodiversity</li>
+                        <li>Community education and advocacy</li>
+                        <li>Partnering for a greener, more just future</li>
+                    </ul>
+                    <a href="https://plantbasedtreaty.org/" class="learn-more-btn" target="_blank">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Program - PBT -->
+        <div class="featured-program">
+            <h3 class="featured-title">Plant Based Treaty Partner</h3>
+            <p class="featured-description">
+                PESAID is a Plant Based Treaty Partner, joining a global movement to put food systems at the heart of climate action. We support the Plant Based Treaty’s three core principles: Redirect (transition to plant-based food systems), Relinquish (end ecosystem degradation for animal agriculture), and Restore (actively restore forests and biodiversity). Together, we are building a healthier, more sustainable future for all.
+            </p>
+            <img src="{% static 'images/pbt.jpg' %}" alt="Plant Based Treaty" style="max-width: 420px; width: 100%; margin: 30px auto 0; display: block; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.10);" />
+            <a href="https://plantbasedtreaty.org/" class="learn-more-btn" style="margin-top: 30px;" target="_blank">Learn More & Join</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}News & Stories - PESAID{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-20 bg-gradient-to-br from-red-600 via-red-700 to-red-800">
+    <div class="container mx-auto px-6">
+        <div class="text-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">News & Stories</h1>
+            <p class="text-xl text-red-100 max-w-2xl mx-auto">Stay connected with our latest impact stories and community updates</p>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="py-16 bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-6">
+        
+        <!-- Stories Grid - Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            {% for story in stories %}
+            <article class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group">
+                
+                <!-- Image Slider Container -->
+                {% if story.get_images %}
+                <div class="relative w-full h-72 overflow-hidden bg-gray-200">
+                    <div class="flex transition-transform duration-700 ease-in-out h-full" 
+                         id="slider-{{ forloop.counter }}"
+                         data-story-id="{{ forloop.counter }}"
+                         data-image-count="{{ story.get_images|length }}">
+                        {% for image in story.get_images %}
+                        <div class="w-full h-full flex-shrink-0 min-w-full relative">
+                            <img src="{{ image.url }}" 
+                                 alt="{{ story.title }}" 
+                                 class="w-full h-full object-cover">
+                            <!-- Image overlay for better text readability -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Modern Slider Controls -->
+                    <button onclick="prevSlide({{ forloop.counter }}, {{ story.get_images|length }})"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white hover:scale-110">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button onclick="nextSlide({{ forloop.counter }}, {{ story.get_images|length }})"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white hover:scale-110">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Image indicators -->
+                    {% if story.get_images|length > 1 %}
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                        {% for image in story.get_images %}
+                        <div class="w-2 h-2 rounded-full bg-white/60 transition-all duration-300 indicator-{{ forloop.parentloop.counter }}" 
+                             data-index="{{ forloop.counter0 }}"></div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <!-- Placeholder for stories without images -->
+                <div class="w-full h-72 bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
+                    <div class="text-center text-red-600">
+                        <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                        </svg>
+                        <p class="text-lg font-semibold">PESAID Story</p>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Story Content -->
+                <div class="p-8">
+                    <!-- Date Badge -->
+                    <div class="flex items-center mb-4">
+                        <div class="bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-semibold flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            {{ story.date|date:"F d, Y" }}
+                        </div>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 line-clamp-2 group-hover:text-red-600 transition-colors duration-300">
+                        {{ story.title }}
+                    </h2>
+                    
+                    <!-- Content -->
+                    <div class="text-gray-700 leading-relaxed">
+                        {% if story.content|length > 200 %}
+                            <p class="mb-4">{{ story.content|truncatewords:35|linebreaks }}</p>
+                            <button class="text-red-600 font-semibold hover:text-red-700 transition-colors duration-300 flex items-center">
+                                Read more
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        {% else %}
+                            <p>{{ story.content|linebreaks }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        <!-- Empty state if no stories -->
+        {% if not stories %}
+        <div class="text-center py-20">
+            <div class="max-w-md mx-auto">
+                <svg class="w-24 h-24 mx-auto text-gray-400 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                </svg>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">No Stories Yet</h3>
+                <p class="text-gray-600">Check back soon for inspiring stories from our community.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Enhanced Slider JavaScript -->
+<script>
+    // Store current index and interval for each slider
+    const sliderStates = {};
+    const sliderIntervals = {};
+    
+    function updateIndicators(storyId, currentIndex) {
+        const indicators = document.querySelectorAll(`.indicator-${storyId}`);
+        indicators.forEach((indicator, index) => {
+            if (index === currentIndex) {
+                indicator.classList.add('bg-white');
+                indicator.classList.remove('bg-white/60');
+            } else {
+                indicator.classList.add('bg-white/60');
+                indicator.classList.remove('bg-white');
+            }
+        });
+    }
+    
+    function showSlide(storyId, index, count) {
+        const slider = document.getElementById(`slider-${storyId}`);
+        if (!slider) return;
+        
+        const slideWidth = slider.offsetWidth;
+        slider.style.transform = `translateX(-${slideWidth * index}px)`;
+        sliderStates[storyId] = index;
+        updateIndicators(storyId, index);
+    }
+    
+    function nextSlide(storyId, count) {
+        let currentIndex = sliderStates[storyId] || 0;
+        currentIndex = (currentIndex + 1) % count;
+        showSlide(storyId, currentIndex, count);
+    }
+    
+    function prevSlide(storyId, count) {
+        let currentIndex = sliderStates[storyId] || 0;
+        currentIndex = (currentIndex - 1 + count) % count;
+        showSlide(storyId, currentIndex, count);
+    }
+    
+    function startAutoSlide(storyId, count) {
+        if (count <= 1) return;
+        
+        // Clear existing interval if any
+        if (sliderIntervals[storyId]) {
+            clearInterval(sliderIntervals[storyId]);
+        }
+        
+        // Start new interval for 5-second auto-slide
+        sliderIntervals[storyId] = setInterval(() => {
+            nextSlide(storyId, count);
+        }, 5000);
+    }
+    
+    function pauseAutoSlide(storyId) {
+        if (sliderIntervals[storyId]) {
+            clearInterval(sliderIntervals[storyId]);
+        }
+    }
+    
+    function resumeAutoSlide(storyId, count) {
+        startAutoSlide(storyId, count);
+    }
+    
+    // Initialize sliders when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize each slider
+        {% for story in stories %}
+        {% if story.get_images %}
+        (function() {
+            const storyId = {{ forloop.counter }};
+            const count = {{ story.get_images|length }};
+            const slider = document.getElementById(`slider-${storyId}`);
+            
+            if (slider && count > 0) {
+                // Initialize state
+                sliderStates[storyId] = 0;
+                updateIndicators(storyId, 0);
+                
+                // Start auto-slide
+                startAutoSlide(storyId, count);
+                
+                // Pause auto-slide on hover
+                const article = slider.closest('article');
+                if (article) {
+                    article.addEventListener('mouseenter', () => pauseAutoSlide(storyId));
+                    article.addEventListener('mouseleave', () => resumeAutoSlide(storyId, count));
+                }
+            }
+        })();
+        {% endif %}
+        {% endfor %}
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        {% for story in stories %}
+        {% if story.get_images %}
+        (function() {
+            const storyId = {{ forloop.counter }};
+            const currentIndex = sliderStates[storyId] || 0;
+            const count = {{ story.get_images|length }};
+            showSlide(storyId, currentIndex, count);
+        })();
+        {% endif %}
+        {% endfor %}
+    });
+</script>
+
+<style>
+    /* Custom styles for better transitions and effects */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Enhanced card hover effects */
+    article:hover {
+        transform: translateY(-8px);
+    }
+    
+    /* Loading animation for images */
+    img[src] {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+</style>
+{% endblock %}

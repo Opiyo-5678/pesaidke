@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - PESAID{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-red-600 text-white pt-4 pb-10 md:pt-6 md:pb-14">
+    <div class="container mx-auto text-center px-4">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">
+            Empowering Communities. Transforming Livelihoods.
+        </h1>
+        <p class="text-lg max-w-2xl mx-auto mb-6">
+            Championing disability inclusion, elderly care, gender equality, and climate justice.
+        </p>
+        <div class="space-x-4 mb-8">
+            <a href="/programs/" class="bg-white text-red-600 px-6 py-3 rounded shadow hover:bg-gray-100">Explore Programs</a>
+            <a href="/about/" class="bg-transparent border border-white px-6 py-3 rounded hover:bg-white hover:text-red-600">Learn More</a>
+        </div>
+        <div class="w-full mt-8 relative overflow-hidden rounded-lg shadow-lg h-64 md:h-96">
+            <div id="hero-slider" class="w-full h-full">
+                <img src="{% static 'images/ct.jpg' %}" alt="PESAID Hero 1" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-100" style="z-index:2;">
+                <img src="{% static 'images/bg1.jpg' %}" alt="PESAID Hero 2" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg2.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg4.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+                <img src="{% static 'images/bg3.jpg' %}" alt="PESAID Hero 3" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-700 opacity-0" style="z-index:1;">
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('#hero-slider img');
+            let current = 0;
+            setInterval(() => {
+                images[current].style.opacity = 0;
+                current = (current + 1) % images.length;
+                images[current].style.opacity = 1;
+            }, 5000);
+        });
+        </script>
+    </div>
+</section>
+
+<!-- Who We Are Section -->
+<section id="who-we-are" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+        
+        <!-- Image -->
+        <div class="md:w-1/2">
+            <img src="{% static 'images/image 1.jpg' %}" alt="PESAID team and community" class="rounded-lg shadow-lg">
+        </div>
+        
+        <!-- Text Content -->
+        <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-red-600 mb-4">Who We Are</h2>
+            <p class="text-gray-700 mb-6">
+                PESAID is a registered NGO committed to empowering individuals living in extreme poverty through
+                sustainable, community-driven programs. Founded in 2023 and officially registered in April 2024, 
+                we focus on disability inclusion, elderly rights & care, gender equality, and climate justice.
+            </p>
+
+            <!-- Subsection Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Vision & Mission</h3>
+                    <p class="text-sm">To improve livelihoods for communities through grassroots economic empowerment.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Our History</h3>
+                    <p class="text-sm">From humble charity outreaches in 2023 to a structured NGO impacting thousands.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Our Partners</h3>
+                    <p class="text-sm">Working with ACEF, YWCA, ACOPPHE, Kilifi County Government, UN agencies, and more.</p>
+                </div>
+                <div class="bg-white shadow p-4 rounded-lg border-t-4 border-red-600">
+                    <h3 class="font-semibold text-lg mb-2">Accountability</h3>
+                    <p class="text-sm">Committed to transparency, trust, and results-driven development.</p>
+                </div>
+            </div>
+
+            <!-- Read More Button -->
+           <a href="/who-we-are/" class="inline-block bg-red-600 text-white px-6 py-3 rounded shadow hover:bg-red-500 transition">
+    Read More
+</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Example Content Section -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl font-bold text-black mb-4">Our Focus Areas</h2>
+        <p class="mb-6">
+            We focus on community empowerment, climate action, gender equality, and disability inclusion.
+        </p>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-6 border border-gray-200 rounded shadow hover:shadow-lg">
+                <h3 class="text-xl font-semibold mb-2">Disability Inclusion</h3>
+                <p>We advocate for the rights of people with disabilities and promote accessibility.</p>
+            </div>
+            <div class="p-6 border border-gray-200 rounded shadow hover:shadow-lg">
+                <h3 class="text-xl font-semibold mb-2">Climate Justice</h3>
+                <p>We lead campaigns for sustainable practices and environmental protection.</p>
+            </div>
+            <div class="p-6 border border-gray-200 rounded shadow hover:shadow-lg">
+                <h3 class="text-xl font-semibold mb-2">Gender Equality</h3>
+                <p>We promote equal opportunities and fight gender-based discrimination.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Who We Are - PESAID{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="relative bg-red-700 text-white py-12">
+    <div class="container mx-auto text-center px-4">
+        <h1 class="text-4xl font-bold mb-4">Who We Are</h1>
+        <p class="max-w-3xl mx-auto">
+            PESAID is a registered NGO committed to empowering individuals living in extreme poverty 
+            through sustainable, community-driven programs. Founded in 2023 and officially registered in April 2024, 
+            we focus on disability inclusion, elderly rights & care, gender equality, and climate justice.
+        </p>
+    </div>
+</section>
+
+<!-- About Us -->
+<section id="about-us" class="py-12 bg-white">
+    <div class="container mx-auto px-4 md:flex gap-8">
+        <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-red-700 mb-4">About Us</h2>
+            <p>
+                Poverty Eradication & Sustainable Action for Inclusive Development (PESAID) was 
+                born out of grassroots charity outreaches in Kilifi County in 2023.  
+                Officially registered in April 2024, we now impact thousands through 
+                community-driven interventions in education, advocacy, health, livelihoods, and climate action.  
+            </p>
+        </div>
+        <div class="md:w-1/2">
+            <img src="{% static 'images/ab.jpg' %}" alt="About PESAID" class="rounded-lg shadow-lg">
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission -->
+<section id="vision" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4 md:grid md:grid-cols-2 gap-8">
+        <div>
+            <h2 class="text-2xl font-bold text-red-700 mb-4">Vision</h2>
+            <p>Improved livelihoods for communities living in abject poverty through enhanced grassroots economic empowerment.</p>
+        </div>
+        <div>
+            <h2 class="text-2xl font-bold text-red-700 mb-4">Mission</h2>
+            <p>To empower individuals living in extreme poverty through sustainable, community-driven projects that address poverty, injustice, and exclusion.</p>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 mt-6">
+        <div class="bg-white rounded-lg shadow p-6 text-center max-w-xl mx-auto">
+            <span class="block text-lg font-bold text-red-700 mb-2">MOTTO</span>
+            <span class="text-xl italic text-gray-700 font-semibold">"More than just help!"</span>
+        </div>
+    </div>
+</section>
+
+<!-- Our History -->
+<section id="history" class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-4">Our History</h2>
+        <p>
+            From humble beginnings in 2023 through small community charity outreaches, PESAID grew into a
+            structured NGO by 2024. Since then, we have expanded to serve thousands of vulnerable individuals
+            across Kenya, with a focus on disability rights, elderly care, gender equality, and climate justice.
+        </p>
+    </div>
+</section>
+
+<!-- Our Achievements -->
+<section id="achievements" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-4">Achievements</h2>
+        <ul class="list-disc list-inside text-gray-700 space-y-2">
+            <li>Established <strong>Mudzini Mudzo Elderly Rescue Centre</strong> for abandoned older persons.</li>
+            <li>Delivered SRHR education in Kilifi schools, reducing teen pregnancy and early marriages.</li>
+            <li>Trained youth and women in climate-smart agriculture, beekeeping, and fish farming.</li>
+            <li>Advocated for disability rights and supported inclusion programs across Kilifi County.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Our Founders -->
+<section id="founders" class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-8 text-center">Our Founders</h2>
+        <div class="flex flex-col md:flex-row justify-center gap-10">
+            <div class="bg-gray-50 rounded-lg shadow-lg p-6 flex flex-col items-center w-full md:w-1/2">
+                <img src="{% static 'images/tt.jpg' %}" alt="Teresa Auma Opondo" class="w-full max-w-xs h-64 object-cover rounded mb-4" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h3 class="text-xl font-semibold text-gray-900 mb-1">Teresa Auma Opondo</h3>
+                <span class="text-red-600 font-medium">Founder</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg shadow-lg p-6 flex flex-col items-center w-full md:w-1/2">
+                <img src="{% static 'images/ko.jpg' %}" alt="Faith Sinty Job" class="w-full max-w-xs h-64 object-cover rounded mb-4" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h3 class="text-xl font-semibold text-gray-900 mb-1">Faith Sinty Job</h3>
+                <span class="text-red-600 font-medium">Founder</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Team -->
+<section id="our-team" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-8 text-center">Our Team</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 justify-items-center">
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                <img src="{% static 'images/ongiri.jpg' %}" alt="Faith Kerubo Ongiri" class="w-full max-w-xs h-56 object-cover rounded mb-3" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Faith Kerubo Ongiri</h4>
+                <span class="text-gray-500">Regional Director</span>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                <img src="{% static 'images/ii.jpg' %}" alt="Cornelius Nyamwaya" class="w-full max-w-xs h-56 object-cover rounded mb-3" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Cornelius Nyamwaya</h4>
+                <span class="text-gray-500">Team Member</span>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                <img src="{% static 'images/pol.jpg' %}" alt="Polycarp Ochieng" class="w-full max-w-xs h-56 object-cover rounded mb-3" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Polycarp Ochieng</h4>
+                <span class="text-gray-500">Communication Strategist</span>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                <img src="{% static 'images/ko.jpg' %}" alt="Hannah Wambui" class="w-full max-w-xs h-56 object-cover rounded mb-3" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Hannah Wambui</h4>
+                <span class="text-gray-500">Team Member</span>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                <img src="{% static 'images/ii.jpg' %}" alt="Gideon Cheruyiot" class="w-full max-w-xs h-56 object-cover rounded mb-3" style="aspect-ratio: 3/4; background: #e5e7eb;" />
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Gideon Cheruyiot</h4>
+                <span class="text-gray-500">Team Member</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partners -->
+<section id="partners" class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-8 text-center">Our Partners</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center">
+            <!-- ELAFA -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-40 hover:shadow-lg transition">
+                <img src="{% static 'images/elafa.png' %}" alt="ELAFA" class="h-16 mb-2 object-contain" style="max-width:90px;" />
+                <span class="font-semibold text-gray-700 text-center">ELAFA</span>
+            </div>
+            <!-- Plant Based Treaty -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-40 hover:shadow-lg transition">
+                <img src="{% static 'images/plant logo.png' %}" alt="Plant Based Treaty" class="h-16 mb-2 object-contain" style="max-width:90px;" />
+                <span class="font-semibold text-gray-700 text-center">Plant Based Treaty</span>
+            </div>
+            <!-- ACEF -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-40 hover:shadow-lg transition">
+                <img src="{% static 'images/acef.jpg' %}" alt="ACEF" class="h-16 mb-2 object-contain" style="max-width:90px;" />
+                <span class="font-semibold text-gray-700 text-center">ACEF</span>
+            </div>
+            <!-- KCDN -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-40 hover:shadow-lg transition">
+                <span class="inline-block h-16 w-16 mb-2 bg-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-red-700">KCDN</span>
+                <span class="font-semibold text-gray-700 text-center text-sm">Kilifi County Disability Network</span>
+            </div>
+            <!-- Kilifi County Old Persons Steering Committee -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-40 hover:shadow-lg transition">
+                <span class="inline-block h-16 w-16 mb-2 bg-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-red-700">KCOPSC</span>
+                <span class="font-semibold text-gray-700 text-center text-sm">Kilifi County Old Persons Steering Committee</span>
+            </div>
+            <!-- Special Accreditations -->
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center w-full h-56 hover:shadow-lg transition col-span-2">
+                <span class="inline-block h-16 w-16 mb-2 bg-yellow-100 rounded-full flex items-center justify-center text-xl font-bold text-yellow-700">UN</span>
+                <span class="font-semibold text-gray-700 text-center text-sm mb-2">Special Accreditations:<br>Summit of the Future, New York<br>Fourth Financing for Development</span>
+                <div class="flex flex-row flex-wrap gap-4 justify-center items-center mt-2">
+                    <img src="{% static 'images/unfccc.png' %}" alt="UNFCCC" class="h-10 object-contain" style="max-width:60px;" />
+                    <img src="{% static 'images/unep.png' %}" alt="UNEP" class="h-10 object-contain" style="max-width:60px;" />
+                    <img src="{% static 'images/undesa.png' %}" alt="UNDESA" class="h-10 object-contain" style="max-width:60px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Transparency & Accountability -->
+<section id="accountability" class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-red-700 mb-4">Transparency & Accountability</h2>
+        <p>
+            We are committed to transparency, trust, and results-driven development.  
+            Our governance ensures that every resource is used responsibly, with impact that can be measured.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

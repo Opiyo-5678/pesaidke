@@ -1,0 +1,518 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PESAID{% endblock %}</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="PESAID Kenya: Empowering persons with disabilities, eradicating poverty, promoting climate action, and supporting sustainable development through inclusive education, economic empowerment, and humanitarian aid.">
+    <meta name="keywords" content="PESAID Kenya, Disability inclusion, Empowering persons with disabilities, NGO Kenya, Community development, Social impact, Inclusive education, Disability rights, Economic empowerment, Health and wellness programs, Advocacy for disabled, Nonprofit organization Kenya, Support for vulnerable groups, Sustainable development, Youth empowerment, Women empowerment, Humanitarian aid Kenya, Volunteer opportunities Kenya, Donate to PESAID, Success stories PESAID, Poverty eradication, Climate action, Sustainable action aid, Poverty reduction, Climate change, Eradication of poverty, Sustainable aid programs, Inclusive communities, Accessibility for all, Social justice Kenya, Grassroots initiatives, Empowering marginalized groups, SDGs Kenya, Sustainable Development Goals Kenya, Climate resilience, Food security programs, Water and sanitation projects, Education for all, Livelihood improvement, Child protection Kenya, Gender equality, Mental health support, Disaster relief Kenya, Partnership for change, Local impact global vision, African NGO network, Philanthropy Kenya, Community-based organization">
+    <!-- Font Awesome for Social Icons -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS for Enhanced Dropdown -->
+    <style>
+        /* Enhanced dropdown animations */
+        .dropdown-menu {
+            transform: translateY(-10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        
+        .group:hover .dropdown-menu {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        /* Bridge gap for better UX */
+        .dropdown-bridge {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: transparent;
+            z-index: 40;
+        }
+        
+        /* Ensure smooth transitions */
+        .nav-item {
+            transition: color 0.2s ease;
+        }
+
+        /* Make sure dropdown stays visible when hovering over it */
+        .dropdown-container:hover .dropdown-menu {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Remove the dropdown icon completely */
+        .no-dropdown-icon svg {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-white text-black">
+
+    {# Site-wide popup modal #}
+    {% if site_popup %}
+    <div id="site-popup-modal" class="fixed top-0 left-0 w-full z-50 flex justify-center items-start" style="display:flex;">
+        <div class="relative w-full max-w-5xl mx-auto bg-white border-l-8 border-red-700 shadow-xl rounded-b-xl mt-8 flex flex-row items-center px-12 py-10 tribute-banner">
+            {% if site_popup.image %}
+                <div class="flex-shrink-0 flex items-center justify-center h-72 w-[28rem] mr-12">
+                    <img src="{{ site_popup.image.url }}" alt="Popup Image" class="h-72 w-[28rem] object-contain rounded-lg border-2 border-red-700 bg-black" style="max-width:100%; max-height:100%;">
+                </div>
+            {% endif %}
+            <div class="flex-1 min-w-0 text-left">
+                <h2 class="text-xl font-extrabold text-red-700 mb-1 uppercase tracking-wide tribute-title">{{ site_popup.title }}</h2>
+                <div class="text-base text-black font-medium mb-1 tribute-message">{{ site_popup.message|linebreaksbr }}</div>
+                <div class="text-xs text-gray-600 italic tribute-dates">
+                    {% if site_popup.start_date == site_popup.end_date %}
+                        {{ site_popup.start_date|date:"M d, Y" }}
+                    {% else %}
+                        {{ site_popup.start_date|date:"M d, Y" }} - {{ site_popup.end_date|date:"M d, Y" }}
+                    {% endif %}
+                </div>
+            </div>
+            <button id="close-site-popup" class="absolute top-2 right-2 text-black hover:text-red-700 text-2xl font-bold focus:outline-none" style="background:transparent;">&times;</button>
+        </div>
+    </div>
+    <style>
+    .tribute-banner {
+        box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18);
+        animation: tributeBannerFadeIn 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes tributeBannerFadeIn {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .tribute-title {
+        letter-spacing: 0.08em;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+    .tribute-message {
+        color: #222;
+    }
+    .tribute-dates {
+        color: #b91c1c;
+    }
+    </style>
+    {% endif %}
+
+    <!-- Header -->
+    <header class="bg-white-600 text-black">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="flex items-center space-x-4">
+                <div class="logo-container flex items-center justify-center bg-white rounded-lg shadow-sm p-2" style="height:90px; width:300px;">
+                    <img src="{% static 'images/logo.png' %}" alt="PESAID Logo" class="h-full w-full object-cover" style="min-width:0;">
+                </div>
+                <!--span class="font-bold text-lg">PESAID</!--span-->
+            </div>
+            
+            <nav class="flex space-x-6 relative">
+                <a href="/" class="nav-item hover:text-red-600 font-bold text-lg">Home</a>
+
+                <!-- Enhanced Who We Are Dropdown -->
+                <div class="relative dropdown-container group">
+                    <a href="/who-we-are/" class="nav-item hover:text-red-600 font-bold text-lg no-dropdown-icon">
+                        Who We Are
+                        <!-- Remove or hide this SVG icon -->
+                        <!-- <svg class="w-4 h-4 ml-1 text-gray-500 group-hover:text-red-600 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg> -->
+                    </a>
+                    
+                    <!-- Invisible bridge to maintain hover -->
+                    <div class="dropdown-bridge"></div>
+                    
+                    <!-- Enhanced Dropdown Menu -->
+                    <div class="dropdown-menu absolute left-0 mt-2 w-80 bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+                        <div class="py-3">
+                            <a href="/who-we-are/#about-us" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">About Us</div>
+                                <div class="text-sm text-gray-500 mt-1">Learn about PESAID's story and mission</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#vision" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Vision & Mission</div>
+                                <div class="text-sm text-gray-500 mt-1">Our commitment to sustainable development</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#history" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Our History</div>
+                                <div class="text-sm text-gray-500 mt-1">Journey since our founding</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#achievements" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Our Achievements</div>
+                                <div class="text-sm text-gray-500 mt-1">Milestones and impact we've made</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#founders" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Our Founders</div>
+                                <div class="text-sm text-gray-500 mt-1">Meet the visionaries behind PESAID</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#partners" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Our Partners</div>
+                                <div class="text-sm text-gray-500 mt-1">Collaborating for greater impact</div>
+                            </a>
+                            
+                            <a href="/who-we-are/#accountability" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                                <div class="font-semibold text-base">Transparency & Accountability</div>
+                                <div class="text-sm text-gray-500 mt-1">Our commitment to openness</div>
+                            </a>
+                            
+                            <!-- Optional: Call-to-action section -->
+                            <div class="border-t border-gray-100 mt-3 pt-3">
+                                <a href="/who-we-are/annual-report" class="block px-5 py-2 text-red-600 font-medium hover:bg-red-50 transition-colors duration-200">
+                                    <div class="flex items-center">
+                                        <span>View Our Annual Report</span>
+                                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--a-- href="/what-we-do/" class="nav-item hover:text-red-600 font-bold text-lg">What We Do</!--a-->
+                <!-- Enhanced What We Do Dropdown -->
+<div class="relative dropdown-container group">
+    <a href="/what-we-do/" class="nav-item hover:text-red-600 font-bold text-lg no-dropdown-icon">
+        What We Do
+    </a>
+    
+    <!-- Invisible bridge to maintain hover -->
+    <div class="dropdown-bridge"></div>
+    
+    <!-- Dropdown Menu -->
+    <div class="dropdown-menu absolute left-0 mt-2 w-80 bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+        <div class="py-3">
+            <a href="/what-we-do/#disability-inclusion" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                <div class="font-semibold text-base">Disability Inclusion</div>
+                <div class="text-sm text-gray-500 mt-1">Promoting rights and opportunities for persons with disabilities</div>
+            </a>
+            
+            <a href="/what-we-do/#elderly-care" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                <div class="font-semibold text-base">Elderly Care</div>
+                <div class="text-sm text-gray-500 mt-1">Dignity and social protection for older persons</div>
+            </a>
+            
+            <a href="/what-we-do/#gender-equality" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                <div class="font-semibold text-base">Gender Equality</div>
+                <div class="text-sm text-gray-500 mt-1">Empowering women and girls through rights and advocacy</div>
+            </a>
+            
+            <a href="/what-we-do/#climate-action" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                <div class="font-semibold text-base">Climate Action</div>
+                <div class="text-sm text-gray-500 mt-1">Sustainable solutions to tackle climate change</div>
+            </a>
+            
+            <a href="/what-we-do/#livelihood-empowerment" class="block px-5 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors duration-200">
+                <div class="font-semibold text-base">Livelihood Empowerment</div>
+                <div class="text-sm text-gray-500 mt-1">Grassroots projects to fight poverty</div>
+            </a>
+        </div>
+    </div>
+</div>
+
+                <a href="/impact/" class="nav-item hover:text-red-600 font-bold text-lg">Our Impact</a>
+                <!--a href="/news/" class="nav-item hover:text-red-600 font-bold text-lg">News & Stories</!--a-->
+                <a href="{% url 'news_and_stories' %}" class="nav-item hover:text-red-600 font-bold text-lg">News & Stories</a>
+
+                <a href="/contact/" class="nav-item hover:text-red-600 font-bold text-lg">Contact Us</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+<!-- Enhanced PESAID Footer -->
+<footer class="bg-black text-white py-12 mt-16">
+    <div class="container mx-auto px-4">
+        
+        <!-- Main Footer Content -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+
+            <!-- Organization Info & Mission -->
+            <div class="lg:col-span-1">
+                <img src="{% static 'images/logo1.jpg' %}" alt="PESAID Logo" class="h-14 mb-4">
+                <h4 class="text-lg font-semibold mb-3 text-red-500">About PESAID</h4>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Poverty Eradication and Sustainable Action Aid (PESAID) empowers vulnerable communities through disability inclusion, elderly care, gender equality, and climate action initiatives across Kenya.
+                </p>
+                <p class="text-xs text-gray-500 italic">
+                    "More than just help!" - Registered NGO since April 2024
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-red-500">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="{% url 'home' %}" class="hover:text-white transition-colors duration-200">Home</a></li>
+                    <li><a href="{% url 'who_we_are' %}" class="hover:text-white transition-colors duration-200">Who We Are</a></li>
+                    <li><a href="{% url 'what_we_do' %}" class="hover:text-white transition-colors duration-200">What We Do</a></li>
+                    <li><a href="{% url 'impact' %}" class="hover:text-white transition-colors duration-200">Our Impact</a></li>
+                    <li><a href="{% url 'news_and_stories' %}" class="hover:text-white transition-colors duration-200">News & Stories</a></li>
+                    <li><a href="{% url 'contact_us' %}" class="hover:text-white transition-colors duration-200">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-red-500">Contact Information</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li class="flex items-start">
+                        <i class="fas fa-envelope text-red-500 mt-1 mr-3 w-4"></i>
+                        <div>
+                            <div><a href="mailto:pesaid.ke@gmail.com" class="hover:text-white">pesaid.ke@gmail.com</a></div>
+                            <div><a href="mailto:info@pesaidke.org" class="hover:text-white">info@pesaidke.org</a></div>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-phone text-red-500 mt-1 mr-3 w-4"></i>
+                        <div>
+                            <div><a href="tel:+254746709313" class="hover:text-white">+254 746 709 313</a></div>
+                            <div><a href="tel:+254728717959" class="hover:text-white">+254 728 717 959</a></div>
+                            <div><a href="tel:+254705497070" class="hover:text-white">+254 705 497 070</a></div>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-red-500 mt-1 mr-3 w-4"></i>
+                        <div>
+                            P.O. Box 548-80100<br>
+                            Bamburi, Mombasa<br>
+                            Kenya
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Service Areas & Social Media -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-red-500">Follow Us</h4>
+                <div class="flex space-x-4 mb-6">
+                    <a href="https://www.facebook.com/share/1WiZGUsn2E/" target="_blank" 
+                       class="text-gray-400 hover:text-red-500 transition-colors duration-200" 
+                       aria-label="Facebook">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://x.com/PesaidKe?t=m-E_pXf-7Krgui08BlEG-w&s=08" target="_blank" 
+                       class="text-gray-400 hover:text-red-500 transition-colors duration-200" 
+                       aria-label="Twitter">
+                        <i class="fab fa-x-twitter text-xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/pesaidke/" target="_blank" 
+                       class="text-gray-400 hover:text-red-500 transition-colors duration-200" 
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/254745364897" target="_blank" 
+                       class="text-gray-400 hover:text-red-500 transition-colors duration-200" 
+                       aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="https://www.pesaidke.org" target="_blank" 
+                       class="text-gray-400 hover:text-red-500 transition-colors duration-200" 
+                       aria-label="Website">
+                        <i class="fas fa-globe text-xl"></i>
+                    </a>
+                </div>
+                
+                <h5 class="text-sm font-semibold mb-2 text-gray-300">Service Areas</h5>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                    Kilifi • Mombasa • Kajiado • Kisii • Migori • Nairobi Counties
+                </p>
+            </div>
+        </div>
+
+        <!-- Focus Areas Banner -->
+        <div class="border-t border-gray-700 pt-8 mb-8">
+            <h4 class="text-lg font-semibold mb-4 text-center text-red-500">Our Focus Areas</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-gray-900 p-3 rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                    <i class="fas fa-wheelchair text-red-500 text-xl mb-2"></i>
+                    <p class="text-xs text-gray-300">Persons with Disabilities</p>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                    <i class="fas fa-user-friends text-red-500 text-xl mb-2"></i>
+                    <p class="text-xs text-gray-300">Elderly Persons</p>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                    <i class="fas fa-venus text-red-500 text-xl mb-2"></i>
+                    <p class="text-xs text-gray-300">Gender & SRHR</p>
+                </div>
+                <div class="bg-gray-900 p-3 rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                    <i class="fas fa-leaf text-red-500 text-xl mb-2"></i>
+                    <p class="text-xs text-gray-300">Climate Action</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SDG Commitment -->
+        <div class="border-t border-gray-700 pt-6 mb-8">
+            <div class="text-center">
+                <h5 class="text-sm font-semibold mb-3 text-gray-300">Committed to UN Sustainable Development Goals</h5>
+                <div class="flex flex-wrap justify-center gap-2 text-xs">
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 1: No Poverty</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 2: Zero Hunger</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 3: Good Health</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 5: Gender Equality</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 10: Reduced Inequalities</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 13: Climate Action</span>
+                    <span class="bg-red-600 px-2 py-1 rounded hover:bg-red-700 transition-colors duration-200">SDG 17: Partnerships</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transparency & Accountability Section -->
+        <div class="border-t border-gray-700 pt-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div>
+                    <h5 class="text-sm font-semibold mb-2 text-gray-300">Transparency</h5>
+                    <ul class="text-xs text-gray-500 space-y-1">
+                        <li><a href="{% url 'annual_reports' %}" class="hover:text-white transition-colors duration-200">Annual Reports</a></li>
+                        {% comment %} <li><a href="{% url 'financial_statements' %}" class="hover:text-white transition-colors duration-200">Financial Statements</a></li>
+                        <li><a href="{% url 'impact_reports' %}" class="hover:text-white transition-colors duration-200">Impact Reports</a></li> {% endcomment %}
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-semibold mb-2 text-gray-300">Legal</h5>
+                    <ul class="text-xs text-gray-500 space-y-1">
+                        <li><a href="{% url 'privacy_policy' %}" class="hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="{% url 'terms_conditions' %}" class="hover:text-white transition-colors duration-200">Terms & Conditions</a></li>
+                        {% comment %} <li><a href="{% url 'governance' %}" class="hover:text-white transition-colors duration-200">Governance</a></li> {% endcomment %}
+                    </ul>
+                </div>
+                {% comment %} <div>
+                    <h5 class="text-sm font-semibold mb-2 text-gray-300">Get Involved</h5>
+                    <ul class="text-xs text-gray-500 space-y-1">
+                        <li><a href="{% url 'volunteer' %}" class="hover:text-white transition-colors duration-200">Volunteer</a></li>
+                        <li><a href="{% url 'partnerships' %}" class="hover:text-white transition-colors duration-200">Partnerships</a></li>
+                        <li><a href="{% url 'newsletter' %}" class="hover:text-white transition-colors duration-200">Newsletter</a></li>
+                    </ul>
+                </div> {% endcomment %}
+            </div>
+        </div>
+
+        <!-- Accreditations & Partners -->
+        <div class="border-t border-gray-700 pt-6 mb-8">
+            <h5 class="text-sm font-semibold mb-3 text-center text-gray-300">Global Recognition & Partnerships</h5>
+            <div class="text-center">
+                <p class="text-xs text-gray-500 mb-3">
+                    Accredited by UN DESA, FAO, and World Food Forum | Participant in COP29, Summit of the Future 2024
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-500">
+                    <span>ACEF</span>
+                    <span>•</span>
+                    <span>YWCA</span>
+                    <span>•</span>
+                    <span>ACOPPHE</span>
+                    <span>•</span>
+                    <span>Kenya National Government</span>
+                    <span>•</span>
+                    <span>Kilifi County</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration & Compliance -->
+        <div class="border-t border-gray-700 pt-6 mb-6">
+            <div class="text-center">
+                <p class="text-xs text-gray-500 mb-2">
+                    Registered under NGO Coordination Act, 1990 | Registration Date: April 30, 2024
+                </p>
+                <p class="text-xs text-gray-600">
+                    <i class="fas fa-shield-alt text-red-500 mr-1"></i>
+                    Committed to transparency, accountability, and ethical governance
+                </p>
+            </div>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="border-t border-gray-700 pt-6 mb-8">
+            <div class="max-w-md mx-auto text-center">
+                <h5 class="text-sm font-semibold mb-3 text-gray-300">Stay Connected</h5>
+                <p class="text-xs text-gray-500 mb-4">Subscribe to our newsletter for updates on our programs and impact</p>
+                <form method="post" action="{% url 'newsletter_subscribe' %}" class="flex">
+                    {% csrf_token %}
+                    <input type="email" name="email" placeholder="Enter your email" required
+                           class="flex-grow px-3 py-2 text-sm text-black rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 px-4 py-2 text-sm rounded-r-md transition-colors duration-200">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-700 pt-6">
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <div class="mb-4 md:mb-0">
+                    <p>© {% now "Y" %} Poverty Eradication and Sustainable Action Aid (PESAID). All rights reserved.</p>
+                    <p class="mt-1">NGO Registration No. [Your Registration Number] | P.O. Box 548-80100, Mombasa, Kenya</p>
+                </div>
+                {% comment %} <div class="flex space-x-4">
+                    <a href="{% url 'sitemap' %}" class="hover:text-white transition-colors duration-200">Sitemap</a>
+                    <span>|</span>
+                    <a href="{% url 'accessibility' %}" class="hover:text-white transition-colors duration-200">Accessibility</a>
+                    <span>|</span>
+                    <a href="mailto:pesaid.ke@gmail.com" class="hover:text-white transition-colors duration-200">Report Issues</a>
+                </div> {% endcomment %}
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Footer JavaScript (Add to your base template or external JS file) -->
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Site-wide popup modal logic (always show, allow close but reappear on next visit)
+    {% if site_popup %}
+    document.getElementById('site-popup-modal').style.display = 'flex';
+    document.getElementById('close-site-popup').addEventListener('click', function() {
+        document.getElementById('site-popup-modal').style.display = 'none';
+    });
+    {% endif %}
+    // Newsletter subscription form handling
+    const newsletterForm = document.querySelector('footer form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            const email = this.querySelector('input[type="email"]').value;
+            if (!email) {
+                e.preventDefault();
+                alert('Please enter a valid email address.');
+            }
+        });
+    }
+
+    // Smooth hover animations for footer links
+    document.querySelectorAll('footer a').forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-1px)';
+        });
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+</script>
+</body>
+</html>

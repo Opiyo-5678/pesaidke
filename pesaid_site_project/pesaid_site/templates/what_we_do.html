@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}What We Do – PESAID{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-red-700 to-black text-white min-h-[60vh] flex items-center">
+  <div class="container mx-auto px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">What We Do</h1>
+      <p class="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed opacity-90">
+        At PESAID, we’re transforming lives through inclusive, sustainable programs-empowering Vulnerable Elderly, Persons with Disabilities, youth via SRHR, and communities to build climate resilience.
+      </p>
+      <div class="mt-8">
+        <a href="#core-focus" class="inline-block bg-white text-red-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+          Explore Our Work
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Intro Video Section -->
+<section class="py-16 bg-gray-100">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold text-red-700 mb-6">See What We Do</h2>
+    <p class="max-w-2xl mx-auto text-gray-600 mb-8">
+      Watch how PESAID empowers communities, protects vulnerable groups, and drives sustainable change in Kenya.
+    </p>
+    
+    <!-- Responsive video embed -->
+    <div class="relative w-full max-w-5xl mx-auto h-[60vh] rounded-xl overflow-hidden shadow-lg">
+      <video autoplay muted loop controls class="w-full h-full object-cover">
+        <source src="{% static 'videos/v1.mp4' %}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+
+<!-- Core Focus Areas Section -->
+<section id="core-focus" class="py-16 bg-white text-black">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-red-700 mb-4">Our Core Focus Areas</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        PESAID operates across key domains to create equitable support systems for those most marginalized.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+      <!-- Elderly Care -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/eld.jpg' %}" alt="Elderly Care" class="w-full h-64 object-cover rounded">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">Elderly Care (Mudzini Mudzo)</h3>
+        <p class="text-gray-600 text-lg flex-grow">Providing safe homes, psychosocial support, and healthcare for vulnerable elderly—especially those accused under harmful beliefs.</p>
+      </div>
+      <!-- Disability Inclusion -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/dis.jpg' %}" alt="Persons With Disabilities" class="w-full h-64 object-cover rounded">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">Disability Inclusion</h3>
+        <p class="text-gray-600 text-lg flex-grow">Empowering Persons with Disabilities through assistive tech, vocational training, inclusive jobs, and rights awareness.</p>
+      </div>
+      <!-- SRHR Education -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/child.jpg' %}" alt="SRHR Education" class="w-full h-64 object-cover rounded">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">SRHR Education</h3>
+        <p class="text-gray-600 text-lg flex-grow">Delivering sexual and reproductive health rights education in Kilifi schools—reducing teen pregnancy, early marriages, and STIs.</p>
+      </div>
+      <!-- Climate Action -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/fg.jpg' %}" alt="Climate Action" class="w-full h-64 object-cover rounded">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">Climate Action</h3>
+        <p class="text-gray-600 text-lg flex-grow">Supporting communities to adapt through climate-smart initiatives and conservation-based resilience.</p>
+      </div>
+      <!-- Livelihood Empowerment -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/le.jpg' %}" alt="Livelihood Empowerment" class="w-full h-64 object-cover rounded">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">Livelihood Empowerment</h3>
+        <p class="text-gray-600 text-lg flex-grow">Enhancing economic resilience through community-based initiatives in climate-smart agriculture, beekeeping, aquaculture, and vocational skills that reduce poverty and build self-reliance.</p>
+      </div>
+      <!-- Plant Based Treaty Partnership -->
+      <div class="bg-white rounded-lg shadow p-8 flex flex-col">
+        <div class="mb-4">
+          <img src="{% static 'images/hh.jpg' %}" alt="Plant Based Treaty Partnership" class="w-full h-64 object-contain rounded bg-gray-100">
+        </div>
+        <h3 class="text-2xl font-bold text-black mb-3">Exciting News: PESAID Joins the Plant Based Treaty!</h3>
+        <p class="text-gray-700 text-lg flex-grow">
+          PESAID has begun a new journey with the Plant Based Treaty. Together, we will carry their message in Kenya and beyond, working to transform food systems as a solution to climate change and a path to better public health.<br><br>
+          Through campaigns, advocacy, workshops, and action on the ground, we are committed to building awareness, inspiring change, and creating a sustainable future for the communities we serve.<br><br>
+          <span class="font-semibold text-black">This is only the beginning!!</span><br><br>
+          <span class="text-xs text-gray-400">#PlantBasedTreaty #ClimateAction #FoodSystems #Sustainability #Kenya</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+
+
+<!-- Footer CTA -->
+<section class="py-16 bg-black text-white text-center border-t-4 border-red-700 mt-16">
+  <div class="container mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-tight drop-shadow">Ready to Make a Change?</h2>
+    <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto opacity-90">
+      Join us in building an equitable and resilient future for vulnerable communities across Kenya.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center mt-8">
+      <a href="/get-involved/" class="bg-red-700 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-red-600 transition duration-300 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+        Get Involved
+      </a>
+      <a href="/contact/" class="border-2 border-white text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-white hover:text-black transition duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

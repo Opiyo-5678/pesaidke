@@ -1,0 +1,24 @@
+{% comment %} {% extends "base.html" %}
+{% block title %}News & Stories{% endblock %}
+{% block content %}
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <h1 class="text-4xl font-bold mb-12 text-center text-red-600">News & Stories</h1>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {% for story in stories %}
+                <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                    {% if story.image1 %}
+                        <img src="{{ story.image1.url }}" alt="{{ story.title }}" class="w-full h-48 object-cover">
+                    {% endif %}
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold mb-2">{{ story.title }}</h2>
+                        <p class="text-gray-500 text-sm mb-4">{{ story.date|date:"F j, Y" }}</p>
+                        <p class="text-gray-700 line-clamp-3">{{ story.content|truncatewords:30 }}</p>
+                        <a href="{% url 'story_detail' story.id %}" class="mt-4 inline-block text-red-600 font-semibold">Read More →</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %} {% endcomment %}

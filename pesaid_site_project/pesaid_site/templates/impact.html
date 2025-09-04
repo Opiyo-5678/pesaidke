@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Impact | PESAID{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 py-12">
+    <div class="container mx-auto px-4">
+        <h1 class="text-4xl font-bold text-center text-red-600 mb-6">Our Impact</h1>
+        <p class="text-lg text-center text-gray-700 max-w-2xl mx-auto mb-10">
+            At Poverty Eradication and Sustainable Action Aid (PESAID), we are committed to transforming lives and building resilient communities across Kenya. Our impact is measured not just in numbers, but in the stories of hope, empowerment, and sustainable change we help create every day.
+        </p>
+
+        <!-- Impact Highlights (Updated) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4 flex justify-center items-center">
+                    <img src="{% static 'images/immp.jpg' %}" alt="International Day of People with Disabilities" class="w-full max-w-xl h-64 object-contain rounded shadow-lg bg-gray-100">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">International Day of People with Disabilities</h2>
+                <p class="text-gray-700">On December 3rd, 2024, PESAID joined Kilifi County and local nonprofits at Kwa Dadu Kijego—once a site of tragedy, now a symbol of hope. Over 2,500 people pledged to end harmful practices against people with disabilities. PESAID donated a wheelchair to Kalume Tumaini, and a statue was unveiled with the words “Never to happen again.” We continue to champion inclusion and dignity for all.</p>
+            </div>
+            <!-- Tsunza Elderly Beneficiaries Impact Card -->
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4 flex justify-center items-center">
+                    <img src="{% static 'images/ft.jpg' %}" alt="Tsunza Elderly Beneficiaries" class="w-full max-w-xl h-64 object-contain rounded shadow-lg bg-gray-100">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Supporting the Elderly Beyond Conservation: PESAID’s Holistic Approach in Tsunza</h2>
+                <p class="text-gray-700">While our collaboration with the Africa Climate and Environment Foundation (ACEF), Youth Pawa, and other partners to plant 1,500 mangroves in Tsunza is a major milestone, we at PESAID understand that supporting vulnerable communities requires a more holistic approach.<br><br>In addition to our environmental efforts, PESAID hosted a session with the elderly members of the Tsunza Fishpond Group, focusing on their psychosocial development.<br><br>These elderly individuals face a myriad of challenges as they age, from isolation to physical and emotional hardships.<br><br>During our session, they openly shared these struggles, seeking support not only for their livelihoods but also for their mental and emotional well-being.<br><br>By providing a platform for these individuals to express their concerns, we aim to strengthen both their psychosocial development and their ability to continue contributing to vital conservation efforts.<br><br>At PESAID, we believe in empowering people across all aspects of life—physical, emotional, and economic.<br><br><span class='font-semibold text-red-600'>We call on partners to join us in supporting these remarkable individuals, ensuring their well-being and promoting sustainable development.</span></p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4">
+                    <img src="{% static 'images/impa6.jpg' %}" alt="World Autism Awareness Day" class="w-full h-48 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">World Autism Awareness Day</h2>
+                <p class="text-gray-700">PESAID joined Blooming Bud Centre and partners for a 5km walk and cycle, raising awareness and promoting inclusion for neurodiverse communities. Together, we celebrate acceptance and support for all.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4">
+                    <img src="{% static 'images/impac5.jpg' %}" alt="Disability Inclusion in Hodi Hodi" class="w-full h-48 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Disability Inclusion in Hodi Hodi</h2>
+                <p class="text-gray-700">In Hodi Hodi, Mombasa, PESAID met resilient families led by persons with disabilities. We offered psycho-social support and are mobilizing for climate-smart agriculture and inclusive development. Hope is growing—let’s help it thrive.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4 flex justify-center items-center">
+                    <img src="{% static 'images/impa4.jpg' %}" alt="Elderly Support at Kaya Godoma" class="w-full max-w-xl h-64 object-contain rounded shadow-lg bg-gray-100">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Elderly Support at Kaya Godoma</h2>
+                <p class="text-gray-700">PESAID and partners visited elders in Kaya Godoma, Kilifi, delivering relief and psychosocial support. Despite facing eviction and neglect, these elders show strength and dignity. We are committed to ending abuse and supporting their rights.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4">
+                    <img src="{% static 'images/shi.jpg' %}" alt="Shelter and Dignity for the Elderly" class="w-full h-48 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Shelter and Dignity for the Elderly</h2>
+                <p class="text-gray-700">At MADCA, Malindi, PESAID supports 37 residents—mostly elderly, some with disabilities—who have faced abandonment and violence. We advocate for medical care, mental health, and justice for these vulnerable community members.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4">
+                    <img src="{% static 'images/imp.jpg' %}" alt="Community Empowerment" class="w-full h-48 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Community Empowerment</h2>
+                <p class="text-gray-700">PESAID empowers communities through grassroots projects, supporting livelihoods, education, and social inclusion. Our work uplifts the most vulnerable and builds resilience for a better future.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <div class="mb-4">
+                    <img src="{% static 'images/env.jpg' %}" alt="World Environment Day Clean-Up" class="w-full h-48 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">World Environment Day Clean-Up</h2>
+                <p class="text-gray-700">PESAID joined community members and partners in Kibera for World Environment Day 2025. Together, we fostered environmental responsibility and advocated for sustainable solutions to plastic pollution. United action for a cleaner, healthier future!</p>
+            </div>
+            <!-- Post-COP29 Analysis Impact Card -->
+            <div class="bg-white rounded-lg shadow p-6 text-center md:col-span-2 flex flex-col justify-center items-center">
+                <div class="mb-4 w-full flex justify-center">
+                    <img src="{% static 'images/lo.jpg' %}" alt="Post-COP29 Analysis" class="w-full max-w-2xl h-64 object-cover rounded">
+                </div>
+                <h2 class="text-xl font-bold text-red-600 mb-2">Post-COP29 Analysis: Advancing Inclusive Climate Finance</h2>
+                <p class="text-gray-700 text-base max-w-2xl mx-auto">Poverty Eradication and Sustainable Action Aid (PESAID) recently participated in a Post-COP29 analysis session in Nairobi, organized by Hivos, African Youth Initiative on Climate Change (AYICC), and Young Women's Christian Association (YWCA). The event focused on the key outcomes of COP29 and how they relate to Kenya’s ongoing climate challenges, which directly affect our mission at PESAID.<br><br>One of the most significant developments from COP29 was the increase in climate adaptation finance, with developed nations committing to $300 billion annually by 2030. While this represents a positive step forward, it is still below the $1.3 trillion initially demanded by developing countries. This funding is critical for nations like Kenya, which face serious climate impacts such as extreme droughts, flooding, and the loss of biodiversity.<br><br>At PESAID, we are committed to ensuring that these climate funds reach vulnerable populations, especially people with disabilities, marginalized groups, and the elderly, who are often the most affected by climate change. As we continue to work towards a more resilient and sustainable future, we will advocate for inclusive and effective climate action that addresses the needs of these communities.<br><br><span class='font-semibold text-red-600'>Let’s stay focused on driving positive change and holding global leaders accountable to their climate commitments.</span></p>
+            </div>
+        </div>
+
+        <!-- Core Focus Areas (Impact-Oriented) -->
+        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-8">Our Core Focus Areas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <!-- Elderly Care -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-700">
+            <div class="w-full h-64">
+              <img src="{% static 'images/eld.jpg' %}" alt="Elderly Care" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">Elderly Care (Mudzini Mudzo)</h3>
+              <p class="text-gray-600">Providing safe homes, psychosocial support, and healthcare for vulnerable elderly—especially those accused under harmful beliefs.</p>
+            </div>
+          </div>
+          <!-- Disability Inclusion -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-700">
+            <div class="w-full h-64">
+              <img src="{% static 'images/dis.jpg' %}" alt="Persons With Disabilities" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">Disability Inclusion</h3>
+              <p class="text-gray-600">Empowering Persons with Disabilities through assistive tech, vocational training, inclusive jobs, and rights awareness.</p>
+            </div>
+          </div>
+          <!-- SRHR Education -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-700">
+            <div class="w-full h-64">
+              <img src="{% static 'images/child.jpg' %}" alt="SRHR Education" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">SRHR Education</h3>
+              <p class="text-gray-600">Delivering sexual and reproductive health rights education in Kilifi schools—reducing teen pregnancy, early marriages, and STIs.</p>
+            </div>
+          </div>
+          <!-- Livelihood Empowerment -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-700">
+            <div class="w-full h-64">
+              <img src="{% static 'images/le.jpg' %}" alt="Livelihood Empowerment" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">Livelihood Empowerment</h3>
+              <p class="text-gray-600">Enhancing economic resilience through community-based initiatives in climate-smart agriculture, beekeeping, aquaculture, and vocational skills that reduce poverty and build self-reliance.</p>
+            </div>
+          </div>
+          <!-- Climate Action -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-red-700 lg:col-span-2">
+            <div class="w-full h-64">
+              <img src="{% static 'images/gh.jpg' %}" alt="Climate Action" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">Climate Action</h3>
+              <p class="text-gray-600">Supporting communities to adapt through climate-smart initiatives and conservation-based resilience.</p>
+            </div>
+          </div>
+          <!-- Food Systems Transformation -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-green-700 lg:col-span-2">
+            <div class="w-full h-64">
+              <img src="{% static 'images/cop.jpg' %}" alt="Food Systems Transformation" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-black mb-3">Food Systems Transformation</h3>
+              <p class="text-gray-600">At the SB62 negotiations in Bonn, Germany, PESAID and ELAFA endorsed the Plant Based Treaty, marking the start of a transformative journey. We advocate for plant-based food systems as a powerful tool to combat climate change, improve public health, and ensure food security. Our commitment is to inclusive, sustainable food systems that leave no one behind.<br><span class='text-xs text-gray-400'>#PESAID #PBT #ELAFA</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Stories -->
+        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-8">Stories of Change</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+            <!-- Mangrove Restoration and Livelihood Empowerment in Tsunza Story -->
+            <div class="bg-white rounded-lg shadow p-6 flex flex-col">
+                <div class="mb-4">
+                    <img src="{% static 'images/ed.jpg' %}" alt="Mangrove Restoration and Livelihood Empowerment in Tsunza" class="w-full h-full object-cover">
+                </div>
+                <blockquote class="italic text-gray-600 flex-grow">PESAID in a collaborative effort joined the Africa Climate and Environment Foundation (ACEF), Youth Pawa, and other partners like the Kenya Forest Service (KFS), we recently planted 1,500 mangroves with the inspiring Tsunza Fishpond Group.<br><br>This group consists of over 20 elderly individuals who have come together to overcome the many challenges faced by older persons in their community.<br><br>Their resilience is evident in their fish farming project, where they have dug ponds with their own hands and now rear over 3,000 fish as a means of earning a livelihood.<br><br>To further support their conservation efforts, young climate actors purchased mangrove seedlings from the group, helping promote their important work.<br><br>However, the Tsunza Fishpond Group still faces gaps in their conservation journey, particularly in areas like fish feeding, planting more mangroves, and expanding into beekeeping.<br><br>Located adjacent to the newly constructed Dongo Kundu Highway, their project is strategically positioned to attract economic opportunities and further uplift their community.<br><br>At PESAID, we believe in the power of grassroots initiatives like this, and we call on potential donors and partners to support these incredible individuals in their mission to protect the environment and secure their livelihoods.</blockquote>
+                <p class="mt-4 text-sm text-red-600 font-semibold">— Tsunza Fishpond Group Beneficiaries</p>
+            </div>
+            <!-- Tsunza Elderly Beneficiaries Story -->
+            <div class="bg-white rounded-lg shadow p-6 flex flex-col">
+                <div class="mb-4">
+                    <img src="{% static 'images/ft.jpg' %}" alt="Tsunza Elderly Beneficiaries" class="w-full h-full object-cover">
+                </div>
+                <blockquote class="italic text-gray-600 flex-grow">While our collaboration with the Africa Climate and Environment Foundation (ACEF), Youth Pawa, and other partners to plant 1,500 mangroves in Tsunza is a major milestone, we at PESAID understand that supporting vulnerable communities requires a more holistic approach.<br><br>In addition to our environmental efforts, PESAID hosted a session with the elderly members of the Tsunza Fishpond Group, focusing on their psychosocial development. These elderly individuals face a myriad of challenges as they age, from isolation to physical and emotional hardships. During our session, they openly shared these struggles, seeking support not only for their livelihoods but also for their mental and emotional well-being.<br><br>By providing a platform for these individuals to express their concerns, we aim to strengthen both their psychosocial development and their ability to continue contributing to vital conservation efforts.<br><br>At PESAID, we believe in empowering people across all aspects of life—physical, emotional, and economic.</blockquote>
+                <p class="mt-4 text-sm text-red-600 font-semibold">We call on partners to join us in supporting these remarkable individuals, ensuring their well-being and promoting sustainable development.</p>
+            </div>
+        </div>
+
+        <!-- SDG Commitment Section -->
+        <div class="bg-red-50 rounded-lg p-8 mb-16">
+            <h2 class="text-2xl font-semibold text-center text-red-600 mb-4">Our Commitment to the SDGs</h2>
+            <p class="text-center text-gray-700 mb-4">PESAID’s work directly contributes to the United Nations Sustainable Development Goals:</p>
+            <div class="flex flex-wrap justify-center gap-3 text-xs">
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 1: No Poverty</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 2: Zero Hunger</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 3: Good Health</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 5: Gender Equality</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 10: Reduced Inequalities</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 13: Climate Action</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded">SDG 17: Partnerships</span>
+            </div>
+        </div>
+
+
+        <!-- Call to Action -->
+        <div class="bg-gray-900 rounded-lg p-8 text-center text-white">
+            <h2 class="text-2xl font-bold mb-4">Join Us in Making a Difference</h2>
+            <p class="mb-6">Your support helps us reach more communities and create lasting change. Partner with us, volunteer, or donate to empower lives across Kenya.</p>
+            <a href="/contact/" class="inline-block bg-red-600 hover:bg-red-700 px-6 py-3 rounded text-lg font-semibold transition-colors duration-200">Get Involved</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
